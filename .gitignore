@@ -1,0 +1,15 @@
+.conda/
+venv/
+.ultralytics/
+__pycache__/
+*.pyc
+
+old_demo_backup_*/
+handoff_to_B.zip
+
+data/videos/test_web_dynamic_*.mp4
+outputs/frames/
+outputs/seat_status/debug_final_frames/
+
+.DS_Store
+Thumbs.db
