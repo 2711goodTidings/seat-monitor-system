@@ -24,9 +24,9 @@ VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".wmv"}
 
 
 class YOLODetector:
-    """Small wrapper around YOLOv8 for classroom seat-monitor demos."""
+    """Small wrapper around YOLO26 for classroom seat-monitor demos."""
 
-    def __init__(self, model_path: str = "models/yolov8n.pt", conf_threshold: float = 0.5, device: str | None = None):
+    def __init__(self, model_path: str = "models/yolo26n.pt", conf_threshold: float = 0.5, device: str | None = None):
         self.requested_model_path = Path(model_path)
         load_path = self._resolve_model_path(self.requested_model_path)
         self.model = YOLO(str(load_path))
@@ -39,8 +39,8 @@ class YOLODetector:
         if model_path.exists():
             return model_path
 
-        # Let Ultralytics auto-download known model names such as yolov8n.pt.
-        if model_path.name == "yolov8n.pt":
+        # Let Ultralytics auto-download known model names such as yolo26n.pt.
+        if model_path.name == "yolo26n.pt":
             return Path(model_path.name)
 
         return model_path
@@ -67,6 +67,7 @@ class YOLODetector:
         return {
             "source": str(image_path),
             "type": "image",
+            "model": str(self.requested_model_path),
             "output": str(output_path) if output_path else None,
             "timestamp": datetime.now().isoformat(timespec="seconds"),
             "detections": detections,
@@ -143,6 +144,7 @@ class YOLODetector:
         return {
             "source": str(video_path),
             "type": "video",
+            "model": str(self.requested_model_path),
             "output": str(output_path) if output_path else None,
             "timestamp": datetime.now().isoformat(timespec="seconds"),
             "status": "ok",
@@ -227,9 +229,9 @@ def build_log_path(source: Path, output_dir: Path) -> Path:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run YOLOv8 detection on classroom images or videos.")
+    parser = argparse.ArgumentParser(description="Run YOLO26 detection on classroom images or videos.")
     parser.add_argument("--source", default="data/videos", help="Image/video file or a directory containing demo media.")
-    parser.add_argument("--model", default="models/yolov8n.pt", help="YOLO model path. Missing yolov8n.pt is downloaded.")
+    parser.add_argument("--model", default="models/yolo26n.pt", help="YOLO model path. Missing yolo26n.pt is downloaded.")
     parser.add_argument("--conf", type=float, default=0.5, help="Confidence threshold.")
     parser.add_argument("--skip-frames", type=int, default=1, help="Process every Nth video frame.")
     parser.add_argument("--max-frames", type=int, default=None, help="Stop after N processed frames per video.")

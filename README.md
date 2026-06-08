@@ -1,6 +1,6 @@
 # Seat Monitor System
 
-基于 YOLOv8n 和固定机位 ROI 的高校自习室座位状态监测 demo。
+基于 YOLO26n 和固定机位 ROI 的高校自习室座位状态监测 demo。
 
 当前 demo 监测前排 5 个座位：A01-A05。最终状态结果：
 
@@ -12,12 +12,12 @@ A04 空座
 A05 空座
 ```
 
-说明：A02 先有人使用，后续人离开并拿走水瓶，但课本留在桌面上。由于 YOLOv8n 对平放课本不够稳定，项目在 YOLO 检测之外补充了固定机位 ROI 静态留存物检测，将课本类遗留物归为 `seat_object`。
+说明：A02 先有人使用，后续人离开并拿走水瓶，但课本留在桌面上。由于通用 YOLO 检测模型对平放课本这类扁平物体仍可能不够稳定，项目在 YOLO26n 检测之外补充了固定机位 ROI 静态留存物检测，将课本类遗留物归为 `seat_object`。
 
 ## 目录说明
 
 ```text
-src/detect.py                    YOLOv8n 检测脚本
+src/detect.py                    YOLO26n 检测脚本
 src/seat_status.py               座位 ROI 映射、状态判断、状态视频生成
 data/videos/demo.mp4             当前演示视频
 data/seats.json                  A01-A05 座位 ROI 配置
@@ -55,7 +55,7 @@ python src\seat_status.py --detections outputs\logs\demo_detections.json --video
 如果要重新跑 YOLO 检测：
 
 ```powershell
-python src\detect.py --source data\videos\demo.mp4 --model models\yolov8n.pt --conf 0.25 --skip-frames 2 --output-dir outputs --device cpu
+python src\detect.py --source data\videos\demo.mp4 --model models\yolo26n.pt --conf 0.25 --skip-frames 2 --output-dir outputs --device cpu
 ```
 
 Windows PowerShell 一键运行：

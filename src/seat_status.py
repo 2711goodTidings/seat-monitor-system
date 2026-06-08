@@ -640,6 +640,7 @@ def main() -> None:
     )
     status_result.update(
         {
+            "model": detections_log.get("model", "unknown"),
             "source_log": str(detections_path),
             "source_video": str(video_path),
             "seats_config": str(seats_path),

@@ -19,6 +19,7 @@ if (-not (Test-Path -LiteralPath $Python)) {
 $ArgsList = @(
     "src\detect.py",
     "--source", $Source,
+    "--model", "models\yolo26n.pt",
     "--skip-frames", "$SkipFrames",
     "--conf", "$Conf",
     "--device", $Device

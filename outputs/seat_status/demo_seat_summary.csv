@@ -1,6 +1,6 @@
 ﻿seat_id,final_status,final_status_cn,person_frames,object_only_frames,object_presence_frames,detected_objects,empty_frames
-A01,empty,空座,14,0,2,"{""cell phone"": 1, ""seat_object"": 1}",525
-A02,object_only,疑似物品占座,380,147,527,"{""seat_object"": 527, ""bottle"": 398, ""laptop"": 4, ""cup"": 7, ""book"": 34}",12
-A03,empty,空座,0,0,0,{},539
+A01,empty,空座,18,0,1,"{""seat_object"": 1}",521
+A02,object_only,疑似物品占座,378,149,527,"{""seat_object"": 527, ""bottle"": 429, ""book"": 53, ""laptop"": 6, ""cup"": 1}",12
+A03,empty,空座,0,1,1,"{""bottle"": 1}",538
 A04,empty,空座,0,0,0,{},539
 A05,empty,空座,0,0,0,{},539

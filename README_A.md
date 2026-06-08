@@ -6,7 +6,7 @@
 
 主要职责：
 - 收集整理自习室图片和视频数据
-- 使用YOLOv8n轻量级模型进行目标检测
+- 使用YOLO26n轻量级模型进行目标检测
 - 检测人员、背包、电脑、书本等目标
 - 生成检测结果供任务包B和C使用
 
@@ -53,7 +53,7 @@ seat-monitor-system/
 │   ├── videos/           # 测试视频
 │   └── seats.json        # 座位区域配置
 ├── models/
-│   └── yolov8n.pt        # YOLOv8n预训练模型
+│   └── yolo26n.pt        # YOLO26n预训练模型
 ├── src/
 │   ├── detect.py         # 目标检测模块（主要代码）
 │   └── utils.py          # 通用工具函数
@@ -81,7 +81,7 @@ seat-monitor-system/
 from src.detect import YOLODetector
 
 # 创建检测器
-detector = YOLODetector(model_path="models/yolov8n.pt", conf_threshold=0.5)
+detector = YOLODetector(model_path="models/yolo26n.pt", conf_threshold=0.5)
 
 # 检测单张图像
 result = detector.detect("data/raw/classroom.jpg")
@@ -121,7 +121,7 @@ results = detector.detect_video(
 
 - **图片**：JPG / PNG 格式
 - **视频**：MP4 / AVI 格式
-- **标注**：YOLOv8标准格式 (txt文件)
+- **标注**：YOLO标准格式 (txt文件)
 
 ## 检测类别
 
@@ -141,7 +141,7 @@ seat_object - 占座物品（泛化类别）
 ### 阶段1：基础测试（第1周）
 
 - [ ] 准备1-3段自习室测试视频
-- [ ] 使用YOLOv8n预训练模型进行检测
+- [ ] 使用YOLO26n预训练模型进行检测
 - [ ] 记录检测效果和FPS性能
 - [ ] 生成检测效果截图
 
@@ -155,7 +155,7 @@ seat_object - 占座物品（泛化类别）
 
 - [ ] 采集100-200张自习室图片
 - [ ] 标注 person/book/backpack/laptop 类别
-- [ ] 微调YOLOv8n模型
+- [ ] 微调YOLO26n模型
 - [ ] 对比微调前后效果
 
 ## 输出文件
@@ -207,7 +207,7 @@ A: `detect_video()` 方法已支持，设置 `output_path` 参数即可。
 
 ## 参考资源
 
-- YOLOv8官方文档：https://docs.ultralytics.com/
+- YOLO26官方文档：https://docs.ultralytics.com/models/yolo26/
 - OpenCV教程：https://docs.opencv.org/
 - 项目完整文档：[project-introduction-and-task-allocation.md](../docs/project-introduction-and-task-allocation.md)
 

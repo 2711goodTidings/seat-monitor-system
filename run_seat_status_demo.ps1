@@ -11,14 +11,19 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $ProjectRoot
 
-$Python = Join-Path $ProjectRoot ".conda\python.exe"
-if (-not (Test-Path -LiteralPath $Python)) {
-    throw "Project environment was not found at .conda\python.exe."
+$ProjectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $ProjectRoot
+
+$Python = "C:\Users\34484\Desktop\seat-monitor-b\python.exe"
+
+if (-not (Get-Command $Python -ErrorAction SilentlyContinue)) {
+    throw "Project Python was not found at .conda\python.exe and no python executable was found in PATH."
 }
 
 $DetectArgs = @(
     "src\detect.py",
     "--source", $Source,
+    "--model", "models\yolo26n.pt",
     "--skip-frames", "$SkipFrames",
     "--conf", "$Conf",
     "--device", $Device
